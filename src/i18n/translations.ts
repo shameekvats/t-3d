@@ -32,6 +32,8 @@ const en = {
   'home.title': 'tattva-3d — 3D-printed personal gifts in Aalborg',
   'home.description':
     'Personal 3D printed gifts made to order in Aalborg: photo keychains, magnets, bookmarks, 3D maps, lamps and lightboxes. Preview first, pay at pickup.',
+  // Seasonal line above the hero title. Set to '' (EN and DA) to hide it after Christmas.
+  'home.season': 'One-of-a-kind Christmas gifts',
   'home.heroTitle': 'Personal 3D-printed gifts, made in Aalborg',
   'home.heroSubtitle': 'Your photos, your places, your ideas — printed to order.',
   'home.heroAlt': '3D printed multicolour map of Luxembourg City in a wooden frame',
@@ -172,6 +174,7 @@ const da: Record<UiKey, string> = {
   'home.title': 'tattva-3d — 3D-printede personlige gaver i Aalborg',
   'home.description':
     'Personlige gaver 3D-printet i Aalborg: nøgleringe og magneter med billede, 3D-kort over din by, lamper og lysbokse. Betal ved afhentning.',
+  'home.season': 'Unikke julegaver',
   'home.heroTitle': 'Personlige 3D-printede gaver, lavet i Aalborg',
   'home.heroSubtitle': 'Dine billeder, dine steder, dine idéer – printet på bestilling.',
   'home.heroAlt': '3D-kort over Luxembourg by i flere farver – 3D-printet af tattva-3d i Aalborg',

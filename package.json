@@ -1,7 +1,7 @@
 {
-  "name": "terrestrial-trappist",
+  "name": "t-3d",
   "version": "1.0.0-beta.52",
-  "description": "AstroWind: A free template using Astro 5.0 and Tailwind CSS. Astro starter theme.",
+  "description": "Website of tattva-3d, a 3D printing and part-design service in Aalborg (t-3d.me). Built on the AstroWind template.",
   "type": "module",
   "engines": {
     "node": "^18.17.1 || ^20.3.0 || >= 21.0.0"
