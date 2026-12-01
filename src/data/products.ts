@@ -293,7 +293,28 @@ export const products: Product[] = [
     price: 349,
     options: [{ en: '5 photos (monochrome, revealed in light)', da: '5 billeder (sort-hvide, kommer frem i lyset)' }],
     addons: ['giftbox'],
-    images: [],
+    images: [
+      {
+        src: `${IMG}/photo_cube/photo-cube.jpg`,
+        alt: 'Lit photo cube lightbox with a black frame, showing black-and-white photos of two smiling friends on the top and front',
+        altDa: 'Tændt fototerning med sort ramme og sort-hvide billeder af to smilende veninder på toppen og forsiden',
+      },
+      {
+        src: `${IMG}/photo_cube/photo-cube-front.jpg`,
+        alt: 'Front of the glowing photo cube: a selfie of two friends in front of a historic palace',
+        altDa: 'Forsiden af den lysende fototerning: en selfie af to veninder foran et historisk palads',
+      },
+      {
+        src: `${IMG}/photo_cube/photo-cube-corner.jpg`,
+        alt: 'The photo cube seen from a corner in the dark, with a different glowing photo on each side',
+        altDa: 'Fototerningen set fra et hjørne i mørket, med et nyt lysende billede på hver side',
+      },
+      {
+        src: `${IMG}/photo_cube/photo-cube-side.jpg`,
+        alt: 'Another side of the glowing photo cube: two friends in sunglasses at a festival',
+        altDa: 'En anden side af den lysende fototerning: to venner med solbriller på en festival',
+      },
+    ],
     available: true,
   },
 
