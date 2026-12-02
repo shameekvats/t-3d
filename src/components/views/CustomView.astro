@@ -17,7 +17,7 @@ const custom = getProduct('custom')!;
 const examples = (
   await Promise.all(custom.images.map(async (ref) => ({ ...ref, meta: (await findImage(ref.src)) as ImageMetadata | undefined })))
 ).filter((img) => img.meta);
-const customName = { en: t('common.customTitle'), da: t('common.customTitle') };
+const customName = { en: t('common.customTitle'), fr: t('common.customTitle'), da: t('common.customTitle') };
 
 const metadata = {
   title: t('custom.title'),

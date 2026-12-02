@@ -7,7 +7,6 @@ import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import icon from 'astro-icon';
 
-import { categories, catalogProducts } from './src/data/products';
 import { withTrailingSlash } from './src/utils/slash';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -85,25 +84,10 @@ const enRedirects: Record<string, string> = {
   '/workshop/thank-you': '/',
 };
 
-// English pages (same slugs are served in Danish under /da)
-const enPages = [
-  '/',
-  '/catalog',
-  ...categories.map((c) => `/catalog/${c.id}`),
-  ...catalogProducts().map((p) => `/catalog/${p.category}/${p.id}`),
-  '/custom',
-  '/order',
-  '/order/thank-you',
-  '/terms',
-  '/privacy',
-];
-
-// French was dropped in Stage 6: send every old /fr URL (pages and redirects) to its English equivalent
-const frRedirects: Record<string, string> = Object.fromEntries([
-  ['/fr', '/'],
-  ...enPages.filter((p) => p !== '/').map((p) => [`/fr${p}`, p]),
-  ...Object.entries(enRedirects).map(([from, to]) => [`/fr${from}`, to]),
-]);
+// Old French URLs (from the first French site) that no longer exist go to their French equivalent
+const frRedirects: Record<string, string> = Object.fromEntries(
+  Object.entries(enRedirects).map(([from, to]) => [`/fr${from}`, to === '/' ? '/fr' : `/fr${to}`])
+);
 
 export default defineConfig({
   site: 'https://t-3d.me', // ← CHANGED: Your custom domain
@@ -111,7 +95,7 @@ export default defineConfig({
   output: 'static',
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'da'],
+    locales: ['en', 'fr', 'da'],
     routing: {
       prefixDefaultLocale: false,
     },
@@ -128,7 +112,7 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     sitemap({
-      i18n: { defaultLocale: 'en', locales: { en: 'en', da: 'da' } },
+      i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr', da: 'da' } },
       // Thank-you pages are noindex, so keep them out of the sitemap
       filter: (page) => !page.includes('/order/thank-you/'),
     }),
