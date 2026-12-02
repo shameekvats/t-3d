@@ -1,0 +1,39 @@
+---
+// Card for a custom project (no price). Opens the quick view; without JavaScript it links to /custom.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { findImage } from '~/utils/images';
+import { getLocalizedUrl } from '~/i18n/utils';
+import { type Lang, type CustomProject, imageAlt } from '~/data/products';
+
+interface Props {
+  project: CustomProject;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const coverRef = project.images[0];
+const cover = (await findImage(coverRef.src)) as ImageMetadata;
+---
+
+<a
+  href={getLocalizedUrl('/custom', lang)}
+  data-quickview={project.id}
+  class="group flex flex-col bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+>
+  <div class="aspect-square overflow-hidden bg-gray-100 dark:bg-slate-700">
+    <Image
+      src={cover}
+      alt={imageAlt(coverRef, lang, project.name)}
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      widths={[300, 600]}
+      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"
+    />
+  </div>
+  <div class="p-3 sm:p-4">
+    <h3 class="font-bold text-sm sm:text-base text-gray-900 dark:text-gray-100 group-hover:text-primary transition-colors">
+      {project.name[lang]}
+    </h3>
+    <p class="mt-1 text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-2">{project.text[lang]}</p>
+  </div>
+</a>

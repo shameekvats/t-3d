@@ -15,7 +15,7 @@ import {
   productsInCategory,
   priceLabel,
   priceNote,
-  formatPrice,
+  formatPriceBoth,
   needsPhoto,
   photoTip,
   imageAlt,
@@ -129,7 +129,7 @@ const metadata = {
                     <li class="px-4 py-2.5 bg-primary/5 dark:bg-primary/10 border border-primary/20 rounded-lg">
                       <div class="flex items-baseline justify-between gap-4 text-sm font-medium text-gray-700 dark:text-gray-300">
                         <span>{addon.name[lang]}</span>
-                        <span class="whitespace-nowrap">+{formatPrice(addon.price, lang)}</span>
+                        <span class="whitespace-nowrap">+{formatPriceBoth(addon.price, lang)}</span>
                       </div>
                       {addon.description && <p class="mt-1 text-xs text-gray-600 dark:text-gray-400">{addon.description[lang]}</p>}
                     </li>
