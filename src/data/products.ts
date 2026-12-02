@@ -447,6 +447,142 @@ export const products: Product[] = [
   },
 ];
 
+/** Things designed and printed to order, shown without a price ("Custom projects" in the catalog) */
+export interface CustomProject {
+  id: string;
+  name: L;
+  text: L;
+  images: ProductImage[];
+}
+
+const CUSTOM = '~/assets/images/Gallery/custom';
+
+export const customProjects: CustomProject[] = [
+  {
+    id: 'vent-adapter',
+    name: { en: 'Window vent adapters', da: 'Adaptere til vinduesventil' },
+    text: {
+      en: 'Replacement adapters for a window vent, designed from measurements of the old ones.',
+      da: 'Nye adaptere til en vinduesventil, designet ud fra mål af de gamle.',
+    },
+    images: [
+      {
+        src: `${CUSTOM}/vent-adapter.jpg`,
+        alt: 'Two white 3D printed window vent adapters with matching clip rings, on a black background',
+        altDa: 'To hvide 3D-printede adaptere til en vinduesventil med tilhørende ringe, på sort baggrund',
+      },
+    ],
+  },
+  {
+    id: 'pi-nas-case',
+    name: { en: 'Home server case', da: 'Kabinet til hjemmeserver' },
+    text: {
+      en: 'A ventilated case with a fan for a Raspberry Pi home server, designed around the boards.',
+      da: 'Et ventileret kabinet med blæser til en Raspberry Pi-hjemmeserver, designet omkring printpladerne.',
+    },
+    images: [
+      {
+        src: `${CUSTOM}/pi-nas-case.jpg`,
+        alt: 'Dark grey 3D printed tower case for a Raspberry Pi home server, with a fan on top and blue lights',
+        altDa: 'Mørkegråt 3D-printet tårnkabinet til en Raspberry Pi-hjemmeserver med blæser og blå lys',
+      },
+      {
+        src: `${CUSTOM}/pi-nas-case-2.jpg`,
+        alt: 'Light grey version of the server case with a fan grille and ventilation slots',
+        altDa: 'Lysegrå udgave af kabinettet med blæsergitter og ventilationsåbninger',
+      },
+    ],
+  },
+  {
+    id: 'phone-dock',
+    name: { en: 'Desk organiser with charger', da: 'Skrivebordsorganizer med lader' },
+    text: {
+      en: 'A desk tray with a wireless charger built in, for pens, notes and your phone.',
+      da: 'En bakke til skrivebordet med indbygget trådløs lader, til penne, noter og din telefon.',
+    },
+    images: [
+      {
+        src: `${CUSTOM}/phone-dock.jpg`,
+        alt: 'Brown 3D printed desk organiser holding a notebook and pen, with a phone charging in front showing the time',
+        altDa: 'Brun 3D-printet skrivebordsorganizer med notesbog og pen og en telefon, der lader og viser klokken',
+      },
+      {
+        src: `${CUSTOM}/phone-dock-2.jpg`,
+        alt: 'Dark blue version of the desk organiser with a phone showing a large clock',
+        altDa: 'Mørkeblå udgave af organizeren med en telefon, der viser et stort ur',
+      },
+    ],
+  },
+  {
+    id: 'mouse-shell',
+    name: { en: 'Computer mouse shell', da: 'Skal til computermus' },
+    text: {
+      en: 'A new shell for a wireless mouse, designed around its original electronics.',
+      da: 'En ny skal til en trådløs mus, designet omkring dens originale elektronik.',
+    },
+    images: [
+      {
+        src: `${CUSTOM}/mouse-shell.jpg`,
+        alt: 'Shiny blue 3D printed wireless mouse with an open, lattice-style shell',
+        altDa: 'Skinnende blå 3D-printet trådløs mus med en åben, gitteragtig skal',
+      },
+      {
+        src: `${CUSTOM}/mouse-shell-2.jpg`,
+        alt: 'The mouse opened up, showing the printed base and the original circuit board',
+        altDa: 'Musen åbnet, med den printede bund og det originale printkort',
+      },
+    ],
+  },
+  {
+    id: 'earrings',
+    name: { en: 'Earrings from a sketch', da: 'Øreringe ud fra en skitse' },
+    text: {
+      en: 'A hand-drawn symbol turned into a pair of light earrings, in gold or white.',
+      da: 'Et håndtegnet symbol, der er blevet til et par lette øreringe i guld eller hvid.',
+    },
+    images: [
+      {
+        src: `${CUSTOM}/earrings.jpg`,
+        alt: 'Two pairs of 3D printed earrings, one gold and one white, in a circle-and-line design',
+        altDa: 'To par 3D-printede øreringe, et i guld og et i hvid, med et design af cirkler og streger',
+      },
+      {
+        src: `${CUSTOM}/earrings-sketch.jpg`,
+        alt: 'The original pen sketch of the earring design on paper',
+        altDa: 'Den oprindelige kuglepenstegning af øreringene på papir',
+      },
+    ],
+  },
+  {
+    id: 'clock',
+    name: { en: 'Wall clock', da: 'Vægur' },
+    text: {
+      en: 'A wall clock with a swirling gold face.',
+      da: 'Et vægur med en snoet, gylden urskive.',
+    },
+    images: [
+      {
+        src: `${CUSTOM}/clock.jpg`,
+        alt: 'Round gold 3D printed wall clock with a swirling spiral face and black hands',
+        altDa: 'Rundt, gyldent 3D-printet vægur med en snoet spiral og sorte visere',
+      },
+    ],
+  },
+];
+
+/** Short "make it yours" badge for a product card, taken from what the customer chooses */
+export const personaliseBadge = (product: Product, lang: Lang = 'en'): string | undefined => {
+  const first = product.options[0]?.en.toLowerCase() ?? '';
+  const badges: [RegExp, L][] = [
+    [/photo/, { en: 'Your photo', da: 'Dit billede' }],
+    [/location|place/, { en: 'Your place', da: 'Dit sted' }],
+    [/logo/, { en: 'Your logo', da: 'Dit logo' }],
+    [/text/, { en: 'Your text', da: 'Din tekst' }],
+    [/design|colour/, { en: 'Your choice', da: 'Dit valg' }],
+  ];
+  return badges.find(([re]) => re.test(first))?.[1][lang];
+};
+
 export const getProduct = (id: string) => products.find((p) => p.id === id);
 export const getAddon = (id: AddonId) => addons.find((a) => a.id === id);
 export const getCategory = (id: CategoryId) => categories.find((c) => c.id === id);
@@ -459,15 +595,27 @@ export const catalogProducts = () => products.filter((p) => p.category !== null 
 
 /** "99 kr" in English, "99 kr." in Danish */
 export const formatPrice = (price: number, lang: Lang = 'en') => (lang === 'da' ? `${price} kr.` : `${price} kr`);
-/** "from 49 kr" / "fra 49 kr." */
-export const fromPrice = (price: number, lang: Lang = 'en') => `${lang === 'da' ? 'fra' : 'from'} ${formatPrice(price, lang)}`;
+/**
+ * Danish kroner are pegged to the euro (central rate 7.46038), so a fixed rate stays accurate.
+ * EUR prices are only shown as a rounded guide; orders, the form and structured data stay in DKK.
+ */
+export const EUR_RATE = 7.46;
+/** "≈ €47" in English, "ca. 47 €" in Danish */
+export const formatEur = (price: number, lang: Lang = 'en') => {
+  const eur = Math.max(1, Math.round(price / EUR_RATE));
+  return lang === 'da' ? `ca. ${eur} €` : `≈ €${eur}`;
+};
+/** Shown price: "349 kr · ≈ €47" / "349 kr. · ca. 47 €" */
+export const formatPriceBoth = (price: number, lang: Lang = 'en') => `${formatPrice(price, lang)} · ${formatEur(price, lang)}`;
+/** "from 49 kr · ≈ €7" / "fra 49 kr. · ca. 7 €" */
+export const fromPrice = (price: number, lang: Lang = 'en') => `${lang === 'da' ? 'fra' : 'from'} ${formatPriceBoth(price, lang)}`;
 export const priceOnQuote: L = { en: 'Price on quote', da: 'Pris efter tilbud' };
 export const priceLabel = (product: Product, lang: Lang = 'en') =>
-  product.price === null ? priceOnQuote[lang] : formatPrice(product.price, lang);
-/** "set of 3: 229 kr" / "sæt med 3: 229 kr." */
+  product.price === null ? priceOnQuote[lang] : formatPriceBoth(product.price, lang);
+/** "set of 3: 229 kr · ≈ €31" / "sæt med 3: 229 kr. · ca. 31 €" */
 export const priceNote = (product: Product, lang: Lang = 'en') =>
   product.bundle
-    ? `${lang === 'da' ? 'sæt med' : 'set of'} ${product.bundle.quantity}: ${formatPrice(product.bundle.price, lang)}`
+    ? `${lang === 'da' ? 'sæt med' : 'set of'} ${product.bundle.quantity}: ${formatPriceBoth(product.bundle.price, lang)}`
     : undefined;
 export const lowestPrice = (id: CategoryId) =>
   Math.min(...productsInCategory(id).flatMap((p) => (p.price === null ? [] : [p.price])));

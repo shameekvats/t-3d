@@ -1,7 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import { getLocalizedUrl, useTranslations } from '~/i18n/utils';
-import { type Lang, categories, addons, productsInCategory, getProduct, formatPrice, priceOnQuote } from '~/data/products';
+import { type Lang, categories, addons, productsInCategory, getProduct, formatPrice, formatPriceBoth, priceOnQuote } from '~/data/products';
 
 interface Props {
   lang: Lang;
@@ -62,7 +62,7 @@ const optional = t('order.optional');
                   <optgroup label={category.name[lang]}>
                     {productsInCategory(category.id).map((p) => (
                       <option value={p.name.en} data-id={p.id}>
-                        {p.name[lang]} — {formatPrice(p.price!, lang)}
+                        {p.name[lang]} — {formatPriceBoth(p.price!, lang)}
                       </option>
                     ))}
                   </optgroup>
@@ -88,7 +88,7 @@ const optional = t('order.optional');
                     />
                     <span class="text-sm text-gray-700 dark:text-gray-300">
                       {addon.name[lang]}{' '}
-                      <span class="whitespace-nowrap text-gray-500 dark:text-gray-400">+{formatPrice(addon.price, lang)}</span>
+                      <span class="whitespace-nowrap text-gray-500 dark:text-gray-400">+{formatPriceBoth(addon.price, lang)}</span>
                     </span>
                   </label>
                 ))
@@ -187,7 +187,7 @@ const optional = t('order.optional');
 </Layout>
 
 <script>
-  import { getProduct, estimate, formatPrice, needsPhoto, type Lang } from '~/data/products';
+  import { getProduct, estimate, formatPrice, formatPriceBoth, needsPhoto, type Lang } from '~/data/products';
 
   // The site uses Astro's ClientRouter, so run on every page load, not just the first one.
   const init = () => {
@@ -230,7 +230,7 @@ const optional = t('order.optional');
         .filter((i) => i.checked && !i.disabled)
         .map((i) => i.dataset.id as string);
       const total = product ? estimate(product, Number(quantity?.value), chosen) : null;
-      const text = !product ? '—' : total === null ? (msg.quote ?? '') : formatPrice(total, lang);
+      const text = !product ? '—' : total === null ? (msg.quote ?? '') : formatPriceBoth(total, lang);
       if (estimateEl) estimateEl.textContent = text;
       if (estimateField) estimateField.value = product ? (total === null ? 'Price on quote' : formatPrice(total)) : '';
 

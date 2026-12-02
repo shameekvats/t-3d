@@ -4,7 +4,7 @@ import type { ImageMetadata } from 'astro';
 import Layout from '~/layouts/PageLayout.astro';
 import { findImage } from '~/utils/images';
 import { getLocalizedUrl, useTranslations } from '~/i18n/utils';
-import heroImage from '~/assets/images/Gallery/maps_cityscapes/1_Lux_Ville.jpg';
+import { instagramTiles, instagramProfile } from '~/data/instagram';
 import { type Lang, categories, categoryPath, fromPrice, lowestPrice, imageAlt } from '~/data/products';
 
 interface Props {
@@ -25,6 +25,35 @@ const categoryCards = await Promise.all(
   }))
 );
 
+// Rotating hero: each phrase shows a matching real photo. The first one is what search engines and no-JS visitors see.
+const G = '~/assets/images/Gallery';
+const rotating = await Promise.all(
+  (
+    [
+      [1, `${G}/photo_cube/photo-cube.jpg`],
+      [2, `${G}/custom/vent-adapter.jpg`],
+      [3, `${G}/custom/phone-dock.jpg`],
+      [4, `${G}/lamps/mini-lamps.jpg`],
+      [5, `${G}/lightbox/beyond_music/BM_1.jpg`],
+      [6, `${G}/custom/pi-nas-case.jpg`],
+      [7, `${G}/maps_cityscapes/1_Lux_Ville.jpg`],
+      [8, `${G}/custom/earrings.jpg`],
+    ] as const
+  ).map(async ([n, src]) => ({
+    word: t(`home.rotate${n}` as 'home.rotate1'),
+    image: (await findImage(src)) as ImageMetadata,
+  }))
+);
+
+const services = [
+  { key: 'design', icon: 'M4 20h16M6 16l6-12 6 12M8.5 11h7', href: getLocalizedUrl('/custom', lang) },
+  { key: 'print', icon: 'M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z', href: getLocalizedUrl('/catalog', lang) },
+] as const;
+
+const igTiles = await Promise.all(
+  instagramTiles.map(async (tile) => ({ ...tile, image: (await findImage(tile.src)) as ImageMetadata }))
+);
+
 const steps = [1, 2, 3].map((n) => ({
   title: t(`home.step${n}.title` as 'home.step1.title'),
   text: t(`home.step${n}.text` as 'home.step1.text'),
@@ -43,28 +72,85 @@ const btnSecondary =
       <div>
         {
           t('home.season') && (
-            <p class="mb-4 text-sm md:text-base font-semibold uppercase tracking-widest text-primary">{t('home.season')}</p>
+            <p class="mb-3 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs md:text-sm font-semibold text-primary">
+              {t('home.season')}
+            </p>
           )
         }
-        <h1 class="text-4xl md:text-6xl font-bold leading-tight tracking-tight text-gray-900 dark:text-gray-100">
+        <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-primary">{t('home.kicker')}</p>
+        <h1 class="mt-3 text-4xl md:text-6xl font-bold leading-tight tracking-tight text-gray-900 dark:text-gray-100">
           {t('home.heroTitle')}
         </h1>
-        <p class="mt-5 text-lg md:text-xl text-gray-600 dark:text-gray-300">{t('home.heroSubtitle')}</p>
+        <p class="mt-5 text-xl md:text-2xl text-gray-900 dark:text-gray-100">
+          {t('home.rotatePrefix')}
+          <span class="block font-bold text-primary min-h-[1.5em]" data-rotate-word aria-live="polite">{rotating[0].word}</span>
+        </p>
+        <p class="mt-3 text-lg text-gray-600 dark:text-gray-300">{t('home.heroSubtitle')}</p>
         <div class="mt-8 flex flex-col sm:flex-row gap-3">
           <a href={getLocalizedUrl('/catalog', lang)} class={btnPrimary}>{t('home.ctaProducts')}</a>
-          <a href={getLocalizedUrl('/order', lang)} class={btnSecondary}>{t('home.ctaOrder')}</a>
+          <a href={getLocalizedUrl('/custom', lang)} class={btnSecondary}>{t('home.ctaOrder')}</a>
         </div>
       </div>
-      <div class="rounded-2xl overflow-hidden shadow-2xl bg-gray-100 dark:bg-slate-800">
-        <Image
-          src={heroImage}
-          alt={t('home.heroAlt')}
-          class="w-full h-auto"
-          widths={[400, 768, 1200]}
-          sizes="(max-width: 1024px) 100vw, 600px"
-          loading="eager"
-          fetchpriority="high"
-        />
+      <div class="relative aspect-square rounded-2xl overflow-hidden shadow-2xl bg-gray-100 dark:bg-slate-800" data-rotate-images>
+        {
+          rotating.map(({ word, image }, i) => (
+            <Image
+              src={image}
+              alt={word}
+              class={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === 0 ? 'opacity-100' : 'opacity-0'}`}
+              widths={[400, 768, 1200]}
+              sizes="(max-width: 1024px) 100vw, 600px"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : 'auto'}
+              aria-hidden={i === 0 ? undefined : 'true'}
+            />
+          ))
+        }
+      </div>
+    </div>
+    <script is:inline data-words={JSON.stringify(rotating.map((r) => r.word))}>
+      (() => {
+        const words = JSON.parse(document.currentScript.dataset.words);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const word = document.querySelector('[data-rotate-word]');
+        const imgs = document.querySelectorAll('[data-rotate-images] img');
+        let i = 0;
+        setInterval(() => {
+          imgs[i].classList.replace('opacity-100', 'opacity-0');
+          imgs[i].setAttribute('aria-hidden', 'true');
+          i = (i + 1) % words.length;
+          imgs[i].loading = 'eager';
+          imgs[i].classList.replace('opacity-0', 'opacity-100');
+          imgs[i].removeAttribute('aria-hidden');
+          word.textContent = words[i];
+        }, 2600);
+      })();
+    </script>
+  </section>
+
+  <!-- What we do: the two services -->
+  <section class="py-12 md:py-16 bg-white dark:bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">{t('home.servicesTitle')}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+        {
+          services.map(({ key, icon, href }) => (
+            <a
+              href={href}
+              class="group block rounded-xl p-6 md:p-8 bg-gray-50 dark:bg-slate-800 border border-transparent hover:border-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d={icon} />
+              </svg>
+              <h3 class="mt-4 text-xl font-bold text-gray-900 dark:text-gray-100">{t(`home.${key}.title` as 'home.design.title')}</h3>
+              <p class="mt-2 text-gray-600 dark:text-gray-400">{t(`home.${key}.text` as 'home.design.text')}</p>
+              <span class="mt-4 inline-flex items-center gap-1 font-semibold text-primary">
+                {t(`home.${key}.cta` as 'home.design.cta')}
+                <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -152,16 +238,36 @@ const btnSecondary =
     </div>
   </section>
 
-  <!-- Instagram -->
+  <!-- Instagram: self-hosted photos, no third-party script -->
   <section class="py-12 md:py-16 bg-white dark:bg-slate-900">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
       <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100">{t('home.instagramTitle')}</h2>
       <p class="mt-2 text-gray-600 dark:text-gray-400">{t('home.instagramText')}</p>
+      <div class="mt-8 grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-3">
+        {
+          igTiles.map((tile) => (
+            <a
+              href={tile.url ?? instagramProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group block aspect-square overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <Image
+                src={tile.image}
+                alt={tile.alt[lang]}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                widths={[200, 400]}
+                sizes="(max-width: 768px) 33vw, 200px"
+              />
+            </a>
+          ))
+        }
+      </div>
       <a
-        href="https://www.instagram.com/tattva_3d/"
+        href={instagramProfile}
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-6 inline-flex items-center gap-2 px-7 py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold rounded-lg transition-colors"
+        class="mt-8 inline-flex items-center gap-2 px-7 py-3 bg-primary hover:bg-secondary text-white font-semibold rounded-lg transition-colors"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="5" />
