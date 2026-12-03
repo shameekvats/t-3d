@@ -1,8 +1,9 @@
-// UI strings for every site language. Product, category and add-on text lives in src/data/products.ts.
+// UI strings for every site language (English, French, Danish). Product, category and add-on text lives in src/data/products.ts.
 // Danish comes from private/da-copy.md; anything marked [DA] is still waiting for a translation.
 
 export const languages = {
   en: 'English',
+  fr: 'Français',
   da: 'Dansk',
 } as const;
 
@@ -32,7 +33,6 @@ const en = {
   'home.title': 'tattva-3d — 3D design and 3D printing in Aalborg',
   'home.description':
     '3D design and 3D printing in Aalborg: personal gifts, spare parts and repairs, lamps, 3D maps and custom projects. Preview first, pay at pickup.',
-  // Seasonal line above the hero title. Set to '' (EN and DA) to hide it after Christmas.
   'home.kicker': 'Designed and 3D printed in Aalborg',
   'home.rotatePrefix': 'We design and print',
   'home.rotate1': 'personal gifts',
@@ -50,6 +50,7 @@ const en = {
   'home.print.title': '3D printing',
   'home.print.text': 'Gifts, décor and strong, practical parts, printed to order in the material that suits the job.',
   'home.print.cta': 'See products and prices',
+  // Seasonal line above the hero title. Set to '' in every language (EN, FR, DA) to hide it after Christmas.
   'home.season': 'One-of-a-kind Christmas gifts',
   'home.heroTitle': 'Give your ideas a shape.',
   'home.heroSubtitle': 'From a sketch, a photo or a broken part to a finished object.',
@@ -333,5 +334,164 @@ const da: Record<UiKey, string> = {
   'schema.businessDescription': 'Personlige 3D-printede gaver lavet på bestilling i Aalborg.',
 };
 
-const translations: Record<Lang, Record<UiKey, string>> = { en, da };
+const fr: Record<UiKey, string> = {
+  'nav.home': 'Accueil',
+  'nav.catalog': 'Catalogue',
+  'nav.order': 'Commander',
+  'nav.custom': 'Sur mesure',
+  'nav.main': 'Navigation principale',
+  'ui.openMenu': 'Ouvrir le menu',
+  'ui.closeMenu': 'Fermer le menu',
+  'ui.toggleTheme': 'Basculer entre mode clair et sombre',
+  'ui.switchLanguage': 'Choisir la langue',
+  'footer.email': 'E-mail',
+  'footer.terms': 'Conditions',
+  'footer.privacy': 'Confidentialité',
+  'footer.note': 'Conception 3D et impression 3D, à Aalborg.',
+  'common.photoComingSoon': 'Photo bientôt disponible',
+  'common.askQuote': 'Demander un devis',
+  'common.customTitle': 'Sur mesure et professionnels',
+
+  'home.title': 'tattva-3d — conception 3D et impression 3D à Aalborg',
+  'home.description':
+    'Conception 3D et impression 3D à Aalborg : cadeaux personnalisés, pièces de rechange et réparations, lampes, cartes 3D et projets sur mesure. Aperçu d’abord, paiement au retrait.',
+  'home.kicker': 'Conçu et imprimé en 3D à Aalborg',
+  'home.rotatePrefix': 'Nous concevons et imprimons',
+  'home.rotate1': 'des cadeaux personnalisés',
+  'home.rotate2': 'des pièces de rechange',
+  'home.rotate3': 'des rangements malins',
+  'home.rotate4': 'des lampes et de la déco',
+  'home.rotate5': 'des objets à votre marque',
+  'home.rotate6': 'des prototypes et des boîtiers',
+  'home.rotate7': 'la carte de votre lieu',
+  'home.rotate8': 'des bijoux d’après un croquis',
+  'home.servicesTitle': 'Ce que nous faisons',
+  'home.design.title': 'Conception 3D (CAO)',
+  'home.design.text': 'Une idée, un croquis ou une pièce cassée devient un modèle 3D précis, mesuré pour s’ajuster.',
+  'home.design.cta': 'Lancer un projet sur mesure',
+  'home.print.title': 'Impression 3D',
+  'home.print.text': 'Cadeaux, déco et pièces pratiques et solides, imprimés sur commande dans la matière adaptée.',
+  'home.print.cta': 'Voir les produits et les prix',
+  'home.season': 'Des cadeaux de Noël uniques',
+  'home.heroTitle': 'Donnez forme à vos idées.',
+  'home.heroSubtitle': 'D’un croquis, d’une photo ou d’une pièce cassée à un objet fini.',
+  'home.ctaProducts': 'Voir les produits',
+  'home.ctaOrder': 'Lancer un projet sur mesure',
+  'home.whatWeMake': 'Nos créations',
+  'home.howTitle': 'Comment ça marche',
+  'home.step1.title': 'Choisissez et envoyez',
+  'home.step1.text': 'Choisissez un produit et envoyez votre photo, votre texte ou votre lieu.',
+  'home.step2.title': 'Validez un aperçu',
+  'home.step2.text': 'Nous vous envoyons un aperçu avant l’impression (en général sous 1 à 2 jours).',
+  'home.step3.title': 'Retirez et payez',
+  'home.step3.text':
+    'Retrait à Aalborg (lieu exact convenu par e-mail), paiement par MobilePay ou en espèces. Délai habituel : 3 à 5 jours.',
+  'home.customText': 'Porte-clés à votre marque, boîtes lumineuses avec logo, grandes cartes en plusieurs parties, ateliers.',
+  'home.aboutTitle': 'Fabriqué près de chez vous, pièce par pièce',
+  'home.aboutText':
+    'tattva-3d est un petit studio de conception et d’impression 3D à Aalborg. Rien ne sort d’un entrepôt : chaque pièce est conçue et fabriquée ici, une à une, sur commande. Moins de transport, moins de gaspillage, et une vraie personne pour parler de votre idée.',
+  'home.instagramTitle': 'Tout juste sorti de l’imprimante',
+  'home.instagramText': 'Nouvelles créations et coulisses sur Instagram.',
+  'home.instagramCta': 'Suivre @tattva_3d',
+
+  'catalog.title': 'Produits et prix',
+  'catalog.description':
+    'Tous les produits et prix tattva-3d : cadeaux photo, cartes 3D, lampes et boîtes lumineuses, imprimés en 3D sur commande à Aalborg.',
+  'catalog.intro':
+    'Choisissez un produit et personnalisez-le, ou demandez-nous de concevoir quelque chose de nouveau. Vous validez un aperçu avant l’impression.',
+  'catalog.filterLabel': 'Afficher',
+  'catalog.filterAll': 'Tout',
+  'catalog.customTitle': 'Projets sur mesure',
+  'catalog.customIntro':
+    'Pièces de rechange, boîtiers et pièces uniques, conçus de A à Z et imprimés ici. Dites-nous ce qu’il vous faut.',
+  'catalog.quickClose': 'Fermer',
+  'catalog.quickOrder': 'Personnaliser et commander',
+  'catalog.quickDetails': 'Tous les détails',
+  'catalog.allProducts': '← Tous les produits',
+  'product.youChoose': 'Vous choisissez',
+  'product.addons': 'Options',
+  'product.orderThis': 'Commander →',
+  'product.note': 'Prix en couronnes danoises (DKK) ; les montants en euros sont arrondis. Vous validez un aperçu avant l’impression.',
+  'product.metaSuffix': ', fabriqué sur commande à Aalborg.',
+
+  'order.title': 'Commander',
+  'order.description':
+    'Commandez un cadeau personnalisé imprimé en 3D ou demandez un devis. Retrait à Aalborg, paiement par MobilePay ou en espèces après validation de l’aperçu.',
+  'order.heading': 'Commander ou poser une question',
+  'order.intro': 'Dites-nous ce que vous souhaitez. Nous répondons par e-mail avec le prix final et un aperçu avant toute impression.',
+  'order.product': 'Produit *',
+  'order.chooseProduct': 'Choisissez un produit…',
+  'order.addons': 'Options',
+  'order.optional': '(facultatif)',
+  'order.quantity': 'Quantité *',
+  'order.name': 'Nom *',
+  'order.namePlaceholder': 'Votre nom',
+  'order.email': 'E-mail *',
+  'order.phone': 'Téléphone',
+  'order.details': 'Détails / texte à imprimer',
+  'order.detailsPlaceholder': 'Le prénom ou texte à imprimer, la couleur, le lieu pour une carte, le modèle qui vous plaît…',
+  'order.photos': 'Comment envoyer vos photos',
+  'order.photos.email': 'Par e-mail à t-3d@ik.me après l’envoi de ce formulaire',
+  'order.photos.cloud': 'Lien de partage (Google Drive, Dropbox, iCloud…)',
+  'order.photos.none': 'Pas nécessaire pour ma commande',
+  'order.cloudLink': 'Lien de partage',
+  'order.notes': 'Remarques',
+  'order.notesPlaceholder': 'Autre chose à nous dire ?',
+  'order.estimate': 'Prix estimé',
+  'order.estimateNote': 'Estimation — prix final confirmé par e-mail.',
+  'order.submit': 'Envoyer la demande',
+  'order.sending': 'Envoi…',
+  'order.underButton': 'Retrait à Aalborg · Paiement par MobilePay ou en espèces · Rien à payer avant d’avoir validé l’aperçu.',
+  'order.preferEmail': 'Vous préférez l’e-mail ? Écrivez à',
+  'order.backToCatalog': '← Retour au catalogue',
+  'order.error': 'Désolé, une erreur est survenue. Réessayez ou écrivez-nous à t-3d@ik.me',
+  'order.required': 'Veuillez remplir ce champ.',
+
+  'thanks.title': 'Commande reçue',
+  'thanks.description': 'Merci pour votre demande à tattva-3d à Aalborg. Nous répondons par e-mail avec le prix final et un aperçu.',
+  'thanks.heading': 'Demande reçue ! 🎉',
+  'thanks.message': 'Merci ! Nous avons bien reçu votre commande et vous répondons par e-mail sous 1 à 2 jours.',
+  'thanks.nextTitle': 'Et ensuite ?',
+  'thanks.step1.title': 'Nous étudions votre demande',
+  'thanks.step1.text': 'Nous vérifions les détails de votre commande et ce dont nous avons besoin.',
+  'thanks.step2.title': 'Nous vous envoyons un aperçu',
+  'thanks.step2.text': 'Vous recevez le prix final et un aperçu à valider.',
+  'thanks.step3.title': 'Nous imprimons, vous retirez',
+  'thanks.step3.text': 'Une fois l’aperçu validé, nous imprimons. Vous payez par MobilePay ou en espèces au retrait.',
+  'thanks.filesTitle': 'Des fichiers à partager ?',
+  'thanks.filesText': 'Si votre commande nécessite des photos ou des fichiers, envoyez-les à t-3d@ik.me.',
+  'thanks.home': 'Retour à l’accueil',
+  'thanks.products': 'Voir les produits et les prix',
+
+  'custom.title': 'Commandes sur mesure et professionnelles',
+  'custom.description':
+    'Porte-clés à votre marque, boîtes lumineuses et magnets avec logo, grandes cartes en plusieurs parties et ateliers. Parlez-nous de votre idée et recevez un devis de tattva-3d à Aalborg.',
+  'custom.intro':
+    'Vous cherchez quelque chose qui n’est pas au catalogue ? Nous concevons et imprimons des pièces uniques et de petites séries pour particuliers, associations et entreprises — prix sur devis.',
+  'custom.cta': 'Demander un devis →',
+  'custom.workTitle': 'Nos réalisations',
+  'custom.canMakeTitle': 'Ce que nous pouvons faire',
+  'custom.idea1.title': 'Porte-clés à votre marque',
+  'custom.idea1.text': 'Votre logo ou écusson de club sur des porte-clés, avec en option une puce NFC qui ouvre votre site.',
+  'custom.idea2.title': 'Boîtes lumineuses avec logo',
+  'custom.idea2.text': 'Votre logo ou votre nom qui brille sur un bureau, un comptoir ou une étagère.',
+  'custom.idea3.title': 'Magnets avec logo',
+  'custom.idea3.text': 'De petites séries de magnets pour événements, équipes et boutiques.',
+  'custom.idea4.title': 'Grandes cartes en plusieurs parties',
+  'custom.idea4.text': 'Des cartes plus grandes qu’une seule impression, assemblées à partir de plusieurs pièces.',
+  'custom.idea5.title': 'Ateliers',
+  'custom.idea5.text': 'Des séances pratiques où votre groupe conçoit et imprime ses propres pièces.',
+  'custom.howTitle': 'Comment ça marche',
+  'custom.step1.title': 'Parlez-nous de votre idée',
+  'custom.step1.text': 'Envoyez une courte description, un logo ou un croquis, et la quantité souhaitée.',
+  'custom.step2.title': 'Recevez un devis et un aperçu',
+  'custom.step2.text': 'Nous répondons par e-mail avec un prix et un aperçu avant toute impression.',
+  'custom.step3.title': 'Retrait à Aalborg',
+  'custom.step3.text': 'Récupérez votre commande et payez par MobilePay ou en espèces.',
+
+  'schema.businessDescription':
+    'Cadeaux personnalisés imprimés en 3D sur commande à Aalborg, Danemark : cadeaux photo, cartes 3D, lampes et boîtes lumineuses.',
+};
+
+const translations: Record<Lang, Record<UiKey, string>> = { en, fr, da };
 export default translations;

@@ -17,26 +17,26 @@ const IMG = '~/assets/images/Gallery';
 export const instagramTiles: InstagramTile[] = [
   {
     src: `${IMG}/photo_cube/photo-cube.jpg`,
-    alt: { en: 'Glowing photo cube lightbox', da: 'Lysende fototerning' },
+    alt: { en: 'Glowing photo cube lightbox', fr: 'Cube photo lumineux allumé', da: 'Lysende fototerning' },
   },
   {
     src: `${IMG}/custom/pi-nas-case.jpg`,
-    alt: { en: 'Custom 3D printed case for a Raspberry Pi NAS', da: '3D-printet kabinet til en Raspberry Pi NAS' },
+    alt: { en: 'Custom 3D printed case for a Raspberry Pi NAS', fr: 'Boîtier imprimé en 3D sur mesure pour un NAS Raspberry Pi', da: '3D-printet kabinet til en Raspberry Pi NAS' },
   },
   {
     src: `${IMG}/maps_cityscapes/trieste.jpg`,
-    alt: { en: 'Multicolour 3D map of Trieste', da: '3D-kort over Trieste i flere farver' },
+    alt: { en: 'Multicolour 3D map of Trieste', fr: 'Carte 3D multicolore de Trieste', da: '3D-kort over Trieste i flere farver' },
   },
   {
     src: `${IMG}/custom/earrings.jpg`,
-    alt: { en: 'Earrings designed from a hand sketch', da: 'Øreringe designet ud fra en håndtegning' },
+    alt: { en: 'Earrings designed from a hand sketch', fr: 'Boucles d’oreilles conçues d’après un croquis', da: 'Øreringe designet ud fra en håndtegning' },
   },
   {
     src: `${IMG}/lamps/mini-lamps.jpg`,
-    alt: { en: 'Four lit mini lamps', da: 'Fire tændte minilamper' },
+    alt: { en: 'Four lit mini lamps', fr: 'Quatre mini-lampes allumées', da: 'Fire tændte minilamper' },
   },
   {
     src: `${IMG}/custom/vent-adapter.jpg`,
-    alt: { en: 'Replacement window vent adapters', da: 'Nye adaptere til en vinduesventil' },
+    alt: { en: 'Replacement window vent adapters', fr: 'Adaptateurs de rechange pour une ventilation de fenêtre', da: 'Nye adaptere til en vinduesventil' },
   },
 ];

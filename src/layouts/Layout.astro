@@ -28,7 +28,7 @@ const { metadata = {} } = Astro.props;
 const { textDirection } = I18N;
 // Page language from the URL, so Danish pages declare lang="da"
 const language = getLangFromUrl(Astro.url);
-// Every page exists in English and Danish under the same slug (except the 404 page)
+// Every page exists in English, French and Danish under the same slug (except the 404 page)
 const alternates = Astro.url.pathname.startsWith('/404') ? undefined : getLanguageUrls(Astro.url);
 ---
 
@@ -44,6 +44,7 @@ const alternates = Astro.url.pathname.startsWith('/404') ? undefined : getLangua
       alternates && (
         <>
           <link rel="alternate" hreflang="en" href={String(getCanonical(alternates.en))} />
+          <link rel="alternate" hreflang="fr" href={String(getCanonical(alternates.fr))} />
           <link rel="alternate" hreflang="da" href={String(getCanonical(alternates.da))} />
           <link rel="alternate" hreflang="x-default" href={String(getCanonical(alternates.en))} />
         </>
