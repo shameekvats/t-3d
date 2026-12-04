@@ -40,6 +40,6 @@ export function getFooterData(lang: Lang = 'en') {
         text: '',
       },
     ],
-    footNote: t('footer.note'),
+    footNote: `${t('footer.note')}<br /><span class="text-xs opacity-80">${t('common.imagesNote')}</span>`,
   };
 }
