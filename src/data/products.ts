@@ -313,8 +313,8 @@ export const products: Product[] = [
     images: [
       {
         src: `${IMG}/photo_cube/photo-cube.jpg`,
-        alt: 'Lit photo cube lightbox with a black frame, showing black-and-white photos of two smiling friends on the top and front',
-        altDa: 'Tændt fototerning med sort ramme og sort-hvide billeder af to smilende veninder på toppen og forsiden',
+        alt: 'Lit photo cube lightbox with a light frame on a wooden table, showing photos of smiling friends on every side',
+        altDa: 'Tændt fototerning med lys ramme på et træbord, med billeder af smilende venner på alle sider',
       },
       {
         src: `${IMG}/photo_cube/photo-cube-front.jpg`,
@@ -508,13 +508,13 @@ export const customProjects: CustomProject[] = [
     images: [
       {
         src: `${CUSTOM}/pi-nas-case.jpg`,
-        alt: 'Dark grey 3D printed tower case for a Raspberry Pi home server, with a fan on top and blue lights',
-        altDa: 'Mørkegråt 3D-printet tårnkabinet til en Raspberry Pi-hjemmeserver med blæser og blå lys',
+        alt: 'Olive green 3D printed tower case for a Raspberry Pi home server, with a fan on top and blue lights through the slots',
+        altDa: 'Olivengrønt 3D-printet tårnkabinet til en Raspberry Pi-hjemmeserver med blæser og blå lys gennem sprækkerne',
       },
       {
         src: `${CUSTOM}/pi-nas-case-2.jpg`,
-        alt: 'Light grey version of the server case with a fan grille and ventilation slots',
-        altDa: 'Lysegrå udgave af kabinettet med blæsergitter og ventilationsåbninger',
+        alt: 'The server case seen from above, with its fan grille and ventilation slots',
+        altDa: 'Kabinettet set ovenfra med blæsergitter og ventilationsåbninger',
       },
     ],
   },
@@ -529,8 +529,8 @@ export const customProjects: CustomProject[] = [
     images: [
       {
         src: `${CUSTOM}/phone-dock.jpg`,
-        alt: 'Brown 3D printed desk organiser holding a notebook and pen, with a phone charging in front showing the time',
-        altDa: 'Brun 3D-printet skrivebordsorganizer med notesbog og pen og en telefon, der lader og viser klokken',
+        alt: 'Brown 3D printed desk organiser holding a notebook, pen and earbuds, with a phone charging in front showing the time',
+        altDa: 'Brun 3D-printet skrivebordsorganizer med notesbog, pen og høretelefoner og en telefon, der lader og viser klokken',
       },
       {
         src: `${CUSTOM}/phone-dock-2.jpg`,
@@ -592,8 +592,8 @@ export const customProjects: CustomProject[] = [
     images: [
       {
         src: `${CUSTOM}/clock.jpg`,
-        alt: 'Round gold 3D printed wall clock with a swirling spiral face and black hands',
-        altDa: 'Rundt, gyldent 3D-printet vægur med en snoet spiral og sorte visere',
+        alt: 'Round gold 3D printed clock with a swirling spiral face and black hands, on a shelf',
+        altDa: 'Rundt, gyldent 3D-printet ur med en snoet spiral og sorte visere på en hylde',
       },
     ],
   },
